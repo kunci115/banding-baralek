@@ -121,7 +121,7 @@ footer{margin:40px 0;color:var(--mute);font-size:12.5px}
   </section>
   <section class="page" data-page="adu">
   <h2 id="cmph">Adu paket</h2>
-  <p class="sub">Ganti paket lewat pilihan di kepala kolom, maksimal 5. Paket pilihan Anda tetap tampil walau filter menyala. Hijau berarti terbaik di barisnya. Label merah “kurang” berarti masih di bawah kebutuhan, walaupun terbaik.</p>
+  <p class="sub">Ganti paket lewat pilihan di kepala kolom, maksimal 6. Paket pilihan Anda tetap tampil walau filter menyala. Hijau berarti terbaik di barisnya. Label merah “kurang” berarti masih di bawah kebutuhan, walaupun terbaik.</p>
   <div class="chips" style="margin:0 0 10px"><span class="muted">Isi cepat:</span><button type="button" id="cmpv">Termurah tiap vendor</button><button type="button" id="cmp3">3 termurah</button><select id="cmpadd" style="width:auto" aria-label="Tambah paket"></select><label><input type="checkbox" id="diff"> Tampilkan yang berbeda saja</label></div>
   <p class="muted" id="cmpmode" style="margin:0 0 6px"></p>
   <p id="cmpsay" role="status" style="font-weight:700;margin:0 0 10px"></p>
@@ -156,7 +156,7 @@ footer{margin:40px 0;color:var(--mute);font-size:12.5px}
 
   </section>
 
-  <footer>Harga dan isi paket disalin dari brosur yang dikirim vendor (Mami, MH, PM, Limpapeh) dan dari katalog lama Anda (Sawah Solok, belum dikonfirmasi ulang). Harga Mami berlaku sampai 30 Desember 2026. Cek ulang di kontrak sebelum membayar DP.</footer>
+  <footer>Harga dan isi paket disalin dari brosur yang dikirim vendor (Mami, MH, PM, Limpapeh) dan dari katalog lama Anda (Sawah Solok, belum dikonfirmasi ulang). Putri Wedding ditambahkan 21 Desember 2026. Harga Mami berlaku sampai 30 Desember 2026. Cek ulang di kontrak sebelum membayar DP.</footer>
 </main>
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"></dialog>
@@ -164,7 +164,7 @@ footer{margin:40px 0;color:var(--mute);font-size:12.5px}
 <script>
 // Data dan rumus. Tidak menyentuh halaman, diuji oleh tests/calc.test.mjs
 //<core>
-const SCHEMA=2, AS_OF='20 Desember 2026, 21.31';
+const SCHEMA=2, AS_OF='21 Desember 2026, 00.00';
 /* Nilai bawaan per vendor diwarisi semua paketnya: disc (potongan, juta), validUntil, items, note */
 const VENDORS=[
 {name:'Mami',full:'Mami Wedding',wa:'6283838033062',status:'Pricelist diterima (7 paket rumah)',validUntil:'2026-12-30',items:['2 pasang baju pengantin','4 set pagar ayu','1 tenda gonjong','Rias pengantin dan orang tua','Organ tunggal 10.00-18.00','Meja hidangan 1 set'],note:'Sudah termasuk catering.'},
@@ -173,7 +173,7 @@ const VENDORS=[
 {name:'Limpapeh',full:'Limpapeh Pelaminan',wa:'6281374534138',status:'Pricelist diterima (3 paket). Menawarkan survey',items:['1 tenda gonjong','1 pentas orgen','Baju suntiang dan koto gadang','Dekorasi kamar','Piring dan sendok','Gratis baju nikah dan rias 1x'],note:'Tanpa catering.'},
 {name:'Sawah Solok',full:'Sawah Solok Wedding',wa:'628217753568',status:'Sudah ditanya, menunggu',alat:false,items:[],note:'Dari katalog lama Anda, belum dikonfirmasi ulang. Tidak termasuk alat prasmanan.'},
 {name:'Shinta Pelaminan',wa:'6281266074235',status:'Sistem survey, belum ada harga'},
-{name:'Putri Pelaminan',wa:'6281277801240',status:'Sudah ditanya, menunggu'},
+{name:'Putri Wedding',full:'Putri Wedding (Putri Pelaminan)',wa:'6281277801240',status:'Pricelist diterima (4 paket). Promo untuk booking sampai akhir 2026',promoUntil:'2026-12-31',items:['Tenda musik dan tenda gonjong','Pentas pelaminan dan pentas musik','Baju akad, adat, dan pengganti','Photo booth, lorong bunga','Lighting','Perlengkapan prasmanan 1 paket','Melati hidup, handbouquet, marawa'],note:'Catering tidak disebut. Survey setelah DP minimal 25%. Tambah item kena biaya, mengurangi item tidak mengurangi harga. Pelunasan paling lambat H+3.'},
 {name:'Sri Tirga Putri',wa:'6282287501957',status:'Sudah ditanya, menunggu'},
 {name:'Ulvie Pelaminan',wa:'6281374791952',status:'Sudah ditanya, menunggu'},
 {name:'Tira Pelaminan',wa:'6281374549033',status:'Sudah ditanya, menunggu'},
@@ -194,6 +194,10 @@ const PACKAGES=[
 {v:'PM Wedding',n:'Silver',price:20,pel:4,tenda:4,meja:8,kursi:50,extra:['Pagar ayu 2 set']},
 {v:'PM Wedding',n:'Gold',price:30,pel:6,tenda:6,meja:10,kursi:80,blower:2,extra:['Pagar ayu 4','Henna']},
 {v:'PM Wedding',n:'Platinum',price:40,pel:8,tenda:8,meja:18,kursi:120,blower:4,foto:true,hib:'Organ',extra:['Pagar ayu 4 set','Lampu beam','3x ganti baju']},
+{v:'Putri Wedding',n:'Paket 25',price:25,disc:3,dp:25,pel:6,tenda:5,meja:15,kursi:75,blower:2,extra:['Demang 2 stel','Rias tidak tertulis di brosur']},
+{v:'Putri Wedding',n:'Paket 30',price:30,disc:2,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,extra:['Dekorasi luxury','Seserahan 5 box','Demang 4 stel','Rias tidak tertulis di brosur']},
+{v:'Putri Wedding',n:'Paket 35',price:35,disc:2,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,extra:['Dekorasi luxury','Seserahan 5 box','Rias akad, resepsi, dan keluarga 5','Henna','Nail art']},
+{v:'Putri Wedding',n:'Paket 50',price:50,disc:3,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,foto:true,mc:true,hib:'Organ/Band',extra:['Dekorasi luxury','Seserahan 5 box','Rias akad, resepsi, dan keluarga 5','Henna','Foto: album, cetak, flashdisk, 2 kru','Organ atau band siang 09.00-18.00','MC akad, bansi, pembaca Alquran','Sanggar: MC opening dan 3 tarian']},
 {v:'MH Wedding',n:'Paket 35',price:35,dp:10,tenda:5,meja:10,kursi:100,blower:2,extra:['Rias keluarga 5']},
 {v:'MH Wedding',n:'Paket 40',price:40,dp:10,tenda:7,meja:15,kursi:110,blower:4,extra:['Rias keluarga 7','Baju nikah']},
 {v:'MH Wedding',n:'Paket 45',price:45,dp:25,tenda:9,meja:20,kursi:115,blower:5,foto:true,mc:true,extra:['Rias keluarga 10','Seserahan 5']},
@@ -218,7 +222,7 @@ const defaults=()=>({cmpAuto:'vendor',rev:2,view:'total',mode:'pesan',nocat:fals
 const num=x=>Math.max(0,Number(x)||0);
 /* Lengkapi paket dengan bawaan vendornya. */
 function resolve(p){const v=VENDORS.find(x=>x.name===p.v)||{};
-  return {id:p.v+'|'+p.n,v:p.v,n:p.n,price:num(p.price),disc:num(p.disc??v.disc),validUntil:p.validUntil??v.validUntil??'',dp:p.dp||null,pel:p.pel||null,
+  return {id:p.v+'|'+p.n,v:p.v,n:p.n,price:num(p.price),disc:num(p.disc??v.disc),validUntil:p.validUntil??v.validUntil??'',promoUntil:p.promoUntil??v.promoUntil??'',dp:p.dp||null,pel:p.pel||null,
     tenda:num(p.tenda),meja:num(p.meja),kursi:num(p.kursi),blower:num(p.blower),porsi:num(p.porsi),foto:!!p.foto,video:!!p.video,mc:!!p.mc,hib:p.hib||'',
     items:p.items??(v.items||[]).concat(p.extra||[]),note:p.note??v.note??'',alat:p.alat??v.alat??true,own:!!p.own}}
 /* Tamu datang bergantian: kebutuhan dihitung dari tamu di hari teramai, bukan dari total. */
@@ -258,9 +262,9 @@ let shared=false;
 try{const m=location.hash.match(/s=([\w-]+)/);if(m){load(JSON.parse(unb64(m[1])));shared=true;history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}};
 /* Paket milik pengguna menimpa bawaan dengan id yang sama. */
-function allPackages(){const m=new Map();PACKAGES.forEach(p=>m.set(p.v+'|'+p.n,p));custom.forEach(p=>m.set(p.v+'|'+p.n,p));return [...m.values()].map(resolve)}
-
+function allPackages(){const m=new Map();PACKAGES.forEach(p=>m.set(p.v+'|'+p.n,p));custom.forEach(p=>m.set(p.v+'|'+p.n,p));return [...m.values()].map(resolve).map(p=>p.promoUntil&&p.promoUntil<today?{...p,disc:0}:p)}
 const today=new Date().toISOString().slice(0,10);
+
 const jt=x=>(Math.round(x*10)/10).toLocaleString('id-ID')+' jt';
 const tgl=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 const shortText=r=>[...Object.entries(r.short).filter(e=>e[1]).map(([k,v])=>v+' '+k),...r.miss].join(', ');
@@ -270,10 +274,10 @@ const breakdown=r=>`${r.p.v} — ${r.p.n}\nHarga paket: ${jt(r.eff)}${r.eff<r.p.
 const M=r=>st.view==='vendor'?r.eff:r.total;
 const pay=r=>`<div class="pay"><span>Bayar ke vendor</span><b>${jt(r.eff)}</b></div><div class="pay out"><span>Di luar vendor: makanan, tambahan, rumah</span><b>${jt(r.total-r.eff)}</b></div>`;
 const budgetNote=r=>!num(st.bud)?'':M(r)<=num(st.bud)?`<div class="ok">Sisa budget ${jt(num(st.bud)-M(r))}</div>`:`<div class="no">Lewat budget ${jt(M(r)-num(st.bud))}</div>`;
-const validNote=p=>!p.validUntil?'':p.validUntil<today?`<div class="no">! Harga kedaluwarsa sejak ${tgl(p.validUntil)}, minta ulang</div>`:`<div class="muted">Harga berlaku sampai ${tgl(p.validUntil)}</div>`;
+const validNote=p=>(p.promoUntil?(p.promoUntil<today?`<div class="no">! Promo berakhir ${tgl(p.promoUntil)}</div>`:p.disc?`<div class="muted">Promo untuk booking sampai ${tgl(p.promoUntil)}</div>`:''):'')+(!p.validUntil?'':p.validUntil<today?`<div class="no">! Harga kedaluwarsa sejak ${tgl(p.validUntil)}, minta ulang</div>`:`<div class="muted">Harga berlaku sampai ${tgl(p.validUntil)}</div>`);
 
 let curCmp=[];
-const setCmp=ids=>{st.cmp=ids.slice(0,5);st.cmpAuto=''};
+const setCmp=ids=>{st.cmp=ids.slice(0,6);st.cmpAuto=''};
 const PAGES=[['ringkas','Ringkasan'],['paket','Semua paket'],['adu','Adu paket'],['masak','Masak sendiri'],['vendor','Vendor'],['kelola','Kelola paket']];
 const page=()=>{const h=location.hash.slice(2);return PAGES.some(p=>p[0]===h)?h:'ringkas'};
 function nav(){const pg=page();$('nav').innerHTML=PAGES.map(([k,l])=>`<a href="#/${k}" class="${k===pg?'on':''}"${k===pg?' aria-current="page"':''}>${l}${k==='adu'?' ('+curCmp.length+')':''}</a>`).join('')}
@@ -284,7 +288,7 @@ function render(){
   const all=allPackages().map(p=>calc(p,st)),vend=st.view==='vendor';
   const vis=all.filter(r=>!st.off.includes(r.p.v)&&!(st.nocat&&r.p.porsi)).sort((a,b)=>M(a)-M(b));
   const vendors=[...new Set(all.map(r=>r.p.v))];
-  curCmp=st.cmpAuto==='top3'?vis.slice(0,3).map(r=>r.p.id):st.cmpAuto?[...new Map(all.filter(r=>!st.off.includes(r.p.v)).sort((x,y)=>M(y)-M(x)).map(r=>[r.p.v,r])).values()].sort((x,y)=>M(x)-M(y)).slice(0,5).map(r=>r.p.id):st.cmp.filter(id=>all.some(r=>r.p.id===id));
+  curCmp=st.cmpAuto==='top3'?vis.slice(0,3).map(r=>r.p.id):st.cmpAuto?[...new Map(all.filter(r=>!st.off.includes(r.p.v)).sort((x,y)=>M(y)-M(x)).map(r=>[r.p.v,r])).values()].sort((x,y)=>M(x)-M(y)).slice(0,6).map(r=>r.p.id):st.cmp.filter(id=>all.some(r=>r.p.id===id));
   $('vf').innerHTML='<span class="muted">Vendor:</span>'+vendors.map(v=>`<button data-v="${esc(v)}" class="${st.off.includes(v)?'':'on'}" aria-pressed="${!st.off.includes(v)}">${esc(v)}</button>`).join('')+`<label><input type="checkbox" id="promo" ${st.promo?'checked':''}> Pakai harga promo</label><label><input type="checkbox" id="nocat" ${st.nocat?'checked':''}> Hanya paket tanpa catering</label><label><input type="checkbox" id="vonly" ${vend?'checked':''}> Harga vendor saja</label>`;
   {const n=need(st);$('needline').textContent=`Dengan angka sekarang: sekitar ${Math.round(peakDay(st)).toLocaleString('id-ID')} tamu di hari teramai, butuh ${n.kursi} kursi, ${n.meja} meja, ${n.tenda} tenda, ${n.blower} blower.`}
   const masak=st.mode==='masak',per=cookPer(st.cook),N=Math.ceil(st.g*(1+num(st.a.buffer)/100));
@@ -328,7 +332,7 @@ function render(){
     ['Isi paket',[['Foto',r=>+r.p.foto,yn,1],['Video',r=>+r.p.video,yn,1],['MC',r=>+r.p.mc,yn,1],['Hiburan',r=>r.p.hib,v=>v||'Tidak',0],['Perlu ditambah',r=>shortText(r),v=>v||'Tidak ada',0],['Item lain',r=>r.p.items.join(', '),v=>v||'–',0],['Catatan',r=>r.p.note,v=>v||'–',0]]]];
   const row=([l,f,fmt,dir,ex])=>{const vs=sel.map(f);if($('diff').checked&&sel.length>1&&vs.every(v=>v===vs[0]))return '';const nums=vs.filter(v=>v!=null),best=dir&&sel.length>1&&!nums.every(v=>v===nums[0])?(dir>0?Math.max(...nums):Math.min(...nums)):null;return `<tr class="${l==='Bayar ke vendor'?'vrow':''}"><th>${l}</th>${vs.map((v,i)=>`<td class="${best!==null&&v===best?'best':''}">${esc(fmt(v,sel[i]))}${ex?ex(v):''}</td>`).join('')}</tr>`};
   $('cmp').innerHTML=sel.length?`<thead><tr><th></th>${sel.map((r,i)=>`<th data-win="${vend?'★ Harga vendor termurah':'★ Total termurah'}" class="${sel.length>1&&M(r)===minT?'win':''}"><div class="hv"><span class="vendor">${esc(r.p.v)}</span><button data-c="${esc(r.p.id)}" aria-label="Keluarkan ${esc(r.p.n)}">×</button></div><select data-slot="${i}" aria-label="Paket kolom ${i+1}">${opts(r.p.id)}</select>${r.p.porsi?`<div class="muted">Sudah termasuk catering ${r.p.porsi} porsi</div>`:''}</th>`).join('')}</tr></thead><tbody>`+groups.map(([g,rows])=>{const h=rows.map(row).join('');return h?`<tr class="grp"><th colspan="${sel.length+1}">${g}</th></tr>`+h:''}).join('')+'</tbody>':'<tbody><tr><td>Belum ada paket. Pilih lewat “+ Tambah paket” atau tombol isi cepat di atas.</td></tr></tbody>';
-  $('cmpadd').innerHTML='<option value="">+ Tambah paket…</option>'+opts('');$('cmpadd').disabled=sel.length>=5;
+  $('cmpadd').innerHTML='<option value="">+ Tambah paket…</option>'+opts('');$('cmpadd').disabled=sel.length>=6;
   $('cmpv').classList.toggle('on',st.cmpAuto==='vendor');$('cmp3').classList.toggle('on',st.cmpAuto==='top3');
   const srt=[...sel].sort((x,y)=>M(x)-M(y));
   $('cmpsay').textContent=(srt.length>1?`${srt[0].p.v} · ${srt[0].p.n} paling murah${vend?' (harga vendor)':''}: ${jt(M(srt[0]))}, selisih ${jt(M(srt[1])-M(srt[0]))} dari ${srt[1].p.v} · ${srt[1].p.n}.`:'');
@@ -375,7 +379,7 @@ function edit(id){const p=allPackages().find(x=>x.id===id);if(!p)return;const f=
 function resetForm(){$('add').reset();$('add').elements.orig.value='';$('addh').textContent='Tambah paket sendiri';$('del').hidden=true}
 function act(e){const b=e.target.closest('[data-v],[data-c],[data-d],[data-e]');if(!b)return;
   if(b.dataset.v!==undefined){const v=b.dataset.v;st.off=st.off.includes(v)?st.off.filter(x=>x!==v):[...st.off,v];render()}
-  else if(b.dataset.c!==undefined){const c=b.dataset.c;setCmp(curCmp.includes(c)?curCmp.filter(x=>x!==c):[...curCmp,c].slice(-5));render()}
+  else if(b.dataset.c!==undefined){const c=b.dataset.c;setCmp(curCmp.includes(c)?curCmp.filter(x=>x!==c):[...curCmp,c].slice(-6));render()}
   else if(b.dataset.e!==undefined)edit(b.dataset.e);
   else detail(b.dataset.d)}
 document.addEventListener('click',act);

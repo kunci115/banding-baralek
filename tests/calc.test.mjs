@@ -44,5 +44,9 @@ near(r.food,17.589,'masak food');near(r.total,52.7769,'total masak');
 // sub 25+19,25+15,075+4,5 = 63,825 ; total 70,2075
 r=calc(get('Sawah Solok','Puloza'),c);
 near(r.total,70.2075,'total Sawah');assert.ok(r.miss.includes('Alat prasmanan'));
-assert.equal(PACKAGES.length,26);
-console.log('9 kasus lulus');
+// Putri Wedding Paket 25, promo jadi 22 ; katering 19,25
+// kurang 39 kursi (0,975) + foto/video/MC 10,5 = 11,475 ; sub 22+19,25+11,475+4,5 = 57,225 ; total 62,9475
+r=calc(get('Putri Wedding','Paket 25'),c);
+near(r.eff,22,'promo Putri');near(r.total,62.9475,'total Putri');
+assert.equal(PACKAGES.length,30);
+console.log('10 kasus lulus');
