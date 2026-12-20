@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banding Baralek — bandingkan paket pernikahan Solok</title>
+<style>
+:root{--page:#f7f3ee;--card:#fff;--ink:#1f1a1a;--mute:#6d6262;--line:#e6ddd2;--brand:#7c1d26;--brand-soft:#f9ecee;--gold:#8f6d2c;--gold-soft:#fbf4e4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--good:#006c10;--bad:#a61f1f;--lack:#fbe2e2;--win:#cdeed2;--win-ink:#00560d}
+@media(prefers-color-scheme:dark){:root{--page:#0f0d0d;--card:#1b1818;--ink:#f0eae5;--mute:#aa9f99;--line:#342e2c;--brand:#e58a93;--brand-soft:#35191d;--gold:#d9b36a;--gold-soft:#2e2616;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--good:#53c556;--bad:#eb6263;--lack:#451a1a;--win:#12421a;--win-ink:#7ee08a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:0;line-height:1.2}
+header{padding:34px 0 18px}header h1{font-size:36px;color:var(--brand)}header p{margin:8px 0 0;color:var(--mute);max-width:640px}
+h2{font-size:23px;margin:34px 0 4px}.sub{color:var(--mute);margin:0 0 14px}
+button,input,select{font:inherit;color:inherit}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+input[type=range]{padding:0;border:0;accent-color:var(--brand)}input[type=checkbox]{width:auto;accent-color:var(--brand)}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+button.on{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:700}
+.controls{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);padding:12px 0}
+.page{display:none}.page.show{display:block}.page>h2:first-child{margin-top:22px}
+#nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}#nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-weight:600}#nav a.on{background:var(--brand);border-color:var(--brand);color:var(--card)}
+.controls.bare .cgrid,.controls.bare #vf,.controls.bare details{display:none}.controls.bare #nav{margin-bottom:0}
+.cgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;align-items:end}
+label{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.guest{display:flex;gap:10px;align-items:center}.guest input[type=number]{width:92px;font-weight:800}
+details{margin-top:8px}summary{cursor:pointer;color:var(--brand);font-weight:600}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}.pick{cursor:pointer}
+.pick,.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pick{border-top:5px solid var(--brand)}.pick .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.big{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}
+.muted{color:var(--mute);font-size:12.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.row{display:grid;grid-template-columns:200px 1fr 92px;gap:12px;align-items:center;padding:5px 0;cursor:pointer;border-radius:8px}
+.row:hover,.row:focus-visible{background:var(--brand-soft)}
+.row .n{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;display:flex;gap:2px;height:18px}
+.track span{height:100%}.track span:last-of-type{border-radius:0 4px 4px 0}
+.chips label{display:flex;gap:5px;align-items:center}.budget{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink);gap:0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.vendor{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.badge{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap;border:1px solid currentColor}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;font-size:10px;color:var(--mute)}.stats b{display:block;font-size:15px;color:var(--ink)}
+.feat span{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;margin:0 4px 4px 0;border:1px solid var(--line)}
+.feat span.y{background:var(--gold-soft)}.feat span.x{color:var(--mute);text-decoration:line-through}
+.actions{display:flex;gap:6px;margin-top:auto}.actions button{flex:1;padding:7px 6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:13px}
+td.best{background:var(--win);color:var(--win-ink);font-weight:800;box-shadow:inset 4px 0 0 var(--win-ink)}td.best::before{content:"★ "}.tag{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;border:1.5px solid currentColor;background:var(--card);white-space:nowrap}th.win{background:var(--win);box-shadow:inset 0 4px 0 var(--win-ink)}tr.grp th{background:var(--brand-soft);color:var(--brand);font-size:12px;letter-spacing:.06em;text-transform:uppercase}#cmp thead th{min-width:170px}#cmp thead th:first-child{min-width:120px}#cmp select{margin:4px 0}.hv{display:flex;justify-content:space-between;align-items:center}.hv button{padding:1px 9px}
+.pay{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;padding:6px 10px;border-radius:8px;border-left:5px solid var(--s1);background:var(--gold-soft);margin-top:4px}.pay b{white-space:nowrap;font-size:15px}.pay.out{background:none;border:1px dashed var(--line);border-left:5px solid var(--s2);color:var(--mute)}.pay.out b{font-size:13px}
+tr.vrow th,tr.vrow td{border-top:2px solid var(--s1);border-bottom:2px solid var(--s1);font-weight:700}
+th.win::after{content:attr(data-win);display:block;margin-top:4px;font-size:11px;color:var(--win-ink)}#cook input{min-width:70px;padding:5px 7px}#cook td.r,#cook th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#cook button{padding:2px 9px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.vgrid .panel{padding:12px 14px}.vgrid a{color:var(--brand)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);border-radius:10px;padding:9px 12px;font-size:12px;display:none;z-index:9;white-space:pre}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-width:520px;width:92%;padding:22px}dialog::backdrop{background:#0008}
+footer{margin:40px 0;color:var(--mute);font-size:12.5px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr 1fr}.cgrid>div:first-child{grid-column:1/-1}.picks{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 74px}.controls{position:static}header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Banding Baralek</h1>
+  <p>Harga brosur belum tentu harga akhir. Di sini setiap paket dihitung sampai tamu Anda kebagian kursi, meja, dan makan.</p>
+</header>
+</div>
+
+<div class="controls"><div class="wrap">
+  <nav id="nav" aria-label="Halaman"></nav>
+  <div class="cgrid">
+    <div><label for="g">Jumlah tamu</label><div class="guest"><input id="g" type="range" min="100" max="1500" step="50"><input id="gn" type="number" min="1" max="10000" aria-label="Jumlah tamu (angka)"></div></div>
+    <div><label for="mode">Makanan</label><select id="mode"><option value="pesan">Pesan katering</option><option value="masak">Masak sendiri</option></select></div>
+    <div><label for="cat" id="catl">Katering per porsi (Rp)</label><input id="cat" type="number" step="5000" min="0"></div>
+    <div><label for="bud">Budget total (juta, boleh kosong)</label><input id="bud" type="number" step="5" min="0" placeholder="mis. 90"></div>
+  </div>
+  <div class="chips" id="vf"></div>
+  <details><summary>Asumsi hitungan dan syarat wajib</summary>
+    <p class="muted">Semua angka di bagian ini perkiraan, bukan harga vendor. Ubah sesuai penawaran asli.</p>
+    <p class="muted">Patokan dari artikel dan vendor sewa alat pesta: tamu = undangan × 2 × 80–90% yang hadir. Kursi cukup 30–40% dari tamu karena datang bergantian (ada vendor yang menyarankan 50–70%). Tenda 4x6 sekitar 12–14 unit per 1000 tamu. Pembagian tamu 65% di hari teramai, 8 kursi per meja, dan 180 tamu per blower adalah perkiraan saya.</p>
+    <p class="muted">Dari selisih harga di brosur: tambah 1 tenda = 1,5 juta (Limpapeh Story ke Forever). Katering sekitar Rp26.000–43.000 per porsi (Mami Ekonomis Bijaksana dibanding Limpapeh Story dan PM Silver yang isinya mirip), jadi dipakai Rp35.000. Foto 3,5, video 4,5 dan hiburan 5 juta cocok dengan selisih paket MH dan Sawah Solok. Sewa kursi, meja, blower, dan alat prasmanan belum ada bandingannya di brosur.</p>
+    <p class="muted" id="needline"></p>
+    <div class="agrid" id="asm"></div>
+    <div class="chips" id="req"></div>
+  </details>
+</div></div>
+
+<main class="wrap">
+  <section class="page" data-page="ringkas">
+  <div class="picks" id="picks" aria-live="polite"></div>
+
+  <h2 id="charth">Total sebenarnya, dari yang termurah</h2>
+  <p class="sub">Arahkan kursor ke batang untuk rinciannya. Klik untuk detail paket.</p>
+  <div class="panel"><div class="legend" id="leg"></div><div id="chart"></div></div>
+
+  </section>
+  <section class="page" data-page="paket">
+  <h2>Semua paket</h2>
+  <div class="chips" style="margin:0 0 12px"><label for="sort">Urutkan</label><select id="sort" style="width:auto"><option value="total">Total termurah</option><option value="price">Harga brosur</option><option value="fit">Paling cocok</option><option value="score">Paling lengkap</option></select></div>
+  <div class="cards" id="cards"></div>
+
+  </section>
+  <section class="page" data-page="masak">
+  <h2 id="masak">Belanja masak sendiri</h2>
+  <p class="sub" id="cooksub"></p>
+  <div class="panel">
+    <div class="scroll"><table id="cook"></table></div>
+    <div class="chips"><button type="button" id="ckadd">+ Bahan</button><button type="button" id="ckfix">+ Biaya lain</button><button type="button" id="ckreset">Kembalikan daftar bawaan</button></div>
+    <p class="muted">Takaran dan harga di daftar bawaan adalah perkiraan saya, bukan harga pasar Solok. Ganti dengan takaran tukang masak dan harga pasar yang sebenarnya.</p>
+  </div>
+
+  </section>
+  <section class="page" data-page="adu">
+  <h2 id="cmph">Adu paket</h2>
+  <p class="sub">Ganti paket lewat pilihan di kepala kolom, maksimal 5. Paket pilihan Anda tetap tampil walau filter menyala. Hijau berarti terbaik di barisnya. Label merah “kurang” berarti masih di bawah kebutuhan, walaupun terbaik.</p>
+  <div class="chips" style="margin:0 0 10px"><span class="muted">Isi cepat:</span><button type="button" id="cmpv">Termurah tiap vendor</button><button type="button" id="cmp3">3 termurah</button><select id="cmpadd" style="width:auto" aria-label="Tambah paket"></select><label><input type="checkbox" id="diff"> Tampilkan yang berbeda saja</label></div>
+  <p class="muted" id="cmpmode" style="margin:0 0 6px"></p>
+  <p id="cmpsay" role="status" style="font-weight:700;margin:0 0 10px"></p>
+  <div class="scroll"><table id="cmp"></table></div>
+
+  </section>
+  <section class="page" data-page="vendor">
+  <h2>Status vendor</h2>
+  <p class="sub" id="asof"></p>
+  <div class="vgrid" id="vend"></div>
+
+  </section>
+  <section class="page" data-page="kelola">
+  <h2 id="addh">Tambah paket sendiri</h2>
+  <p class="sub">Untuk menyunting paket yang sudah ada, tekan “Ubah” pada kartunya di halaman <a href="#/paket">Semua paket</a>.</p>
+  <form class="panel" id="add">
+    <div class="agrid" style="margin:0">
+      <label>Vendor<input name="v" required></label><label>Nama paket<input name="n" required></label>
+      <label>Harga (juta)<input name="price" type="number" step="0.5" min="1" required></label>
+      <label>Potongan promo (juta)<input name="disc" type="number" step="0.5" min="0"></label><label>Harga berlaku sampai<input name="validUntil" type="date"></label>
+      <label>DP (%)<input name="dp" type="number" min="0" max="100"></label><label>Pelaminan (m)<input name="pel" type="number" min="0"></label>
+      <label>Kursi<input name="kursi" type="number" min="0" value="100"></label><label>Meja<input name="meja" type="number" min="0" value="10"></label>
+      <label>Tenda<input name="tenda" type="number" min="0" value="5"></label><label>Blower<input name="blower" type="number" min="0" value="2"></label>
+      <label>Porsi katering<input name="porsi" type="number" min="0" value="0"></label>
+      <label>Hiburan (mis. Organ)<input name="hib"></label>
+    </div>
+    <label style="margin-top:10px">Item lain, pisahkan dengan koma<input name="items" placeholder="Pagar ayu 4 set, Henna, Gazebo"></label>
+    <label style="margin-top:10px">Catatan<input name="note"></label><input type="hidden" name="orig">
+    <div class="chips"><label><input type="checkbox" name="foto"> Foto</label><label><input type="checkbox" name="video"> Video</label><label><input type="checkbox" name="mc"> MC</label><label><input type="checkbox" name="alat" checked> Alat prasmanan</label><button class="on">Simpan</button><button type="button" id="cancel">Batal</button><button type="button" id="del" hidden>Hapus paket ini</button><button type="button" id="share">Bagikan</button><button type="button" id="exp">Ekspor</button><button type="button" id="imp">Impor</button><button type="button" id="rst">Kembalikan semua</button><input type="file" id="file" accept="application/json" hidden></div>
+    <p class="muted" id="msg" role="status"></p>
+  </form>
+
+  </section>
+
+  <footer>Harga dan isi paket disalin dari brosur yang dikirim vendor (Mami, MH, PM, Limpapeh) dan dari katalog lama Anda (Sawah Solok, belum dikonfirmasi ulang). Harga Mami berlaku sampai 30 Desember 2026. Cek ulang di kontrak sebelum membayar DP.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+// Data dan rumus. Tidak menyentuh halaman, diuji oleh tests/calc.test.mjs
+//<core>
+const SCHEMA=2, AS_OF='20 Desember 2026, 21.31';
+/* Nilai bawaan per vendor diwarisi semua paketnya: disc (potongan, juta), validUntil, items, note */
+const VENDORS=[
+{name:'Mami',full:'Mami Wedding',wa:'6283838033062',status:'Pricelist diterima (7 paket rumah)',validUntil:'2026-12-30',items:['2 pasang baju pengantin','4 set pagar ayu','1 tenda gonjong','Rias pengantin dan orang tua','Organ tunggal 10.00-18.00','Meja hidangan 1 set'],note:'Sudah termasuk catering.'},
+{name:'MH Wedding',full:'MH Wedding',wa:'6281275009988',status:'Pricelist diterima (6 paket). Survey setelah DP',items:['Tenda kerucut, tenda musik, tenda TTD','Pentas musik','Lighting','Karpet rumput'],note:'Catering tidak disebut. Alat dapur tidak termasuk. Mengurangi item tidak mengurangi harga.'},
+{name:'PM Wedding',full:'PM Wedding',wa:'6285195565272',status:'Pricelist diterima (3 paket). Galeri di Simpang Pulai, dekat Nabila Shoes',disc:5,items:['Rias pengantin, orang tua dan keluarga','Baju akad 1 pasang','Kamar pengantin','Prasmanan 1 set','Piring, sendok, mangkok soto'],note:'Catering tidak disebut. Promo akhir tahun potong 5 juta, batas waktunya belum disebut.'},
+{name:'Limpapeh',full:'Limpapeh Pelaminan',wa:'6281374534138',status:'Pricelist diterima (3 paket). Menawarkan survey',items:['1 tenda gonjong','1 pentas orgen','Baju suntiang dan koto gadang','Dekorasi kamar','Piring dan sendok','Gratis baju nikah dan rias 1x'],note:'Tanpa catering.'},
+{name:'Sawah Solok',full:'Sawah Solok Wedding',wa:'628217753568',status:'Sudah ditanya, menunggu',alat:false,items:[],note:'Dari katalog lama Anda, belum dikonfirmasi ulang. Tidak termasuk alat prasmanan.'},
+{name:'Shinta Pelaminan',wa:'6281266074235',status:'Sistem survey, belum ada harga'},
+{name:'Putri Pelaminan',wa:'6281277801240',status:'Sudah ditanya, menunggu'},
+{name:'Sri Tirga Putri',wa:'6282287501957',status:'Sudah ditanya, menunggu'},
+{name:'Ulvie Pelaminan',wa:'6281374791952',status:'Sudah ditanya, menunggu'},
+{name:'Tira Pelaminan',wa:'6281374549033',status:'Sudah ditanya, menunggu'},
+{name:'Nabila Pelaminan',wa:'6285263934541',status:'Sudah ditanya, menunggu'},
+{name:'Hanizam Pelaminan',wa:'6281363350339',status:'Sudah ditanya, menunggu'}];
+/* price dalam juta. extra = item di luar bawaan vendor. */
+const PACKAGES=[
+{v:'Mami',n:'Ekonomis Sederhana',price:38.5,pel:4,tenda:3,meja:8,kursi:60,blower:1,porsi:300,foto:true,video:true,hib:'Organ',extra:['Catering 2 protein','Jajanan pasar 200','Soto 100']},
+{v:'Mami',n:'Ekonomis Bijaksana',price:46,pel:4,tenda:4,meja:10,kursi:75,blower:2,porsi:500,foto:true,video:true,hib:'Organ',extra:['Catering 3 protein','Jajanan pasar 350','Soto 150','Baju akad']},
+{v:'Mami',n:'Elegan Standar',price:52,pel:4,tenda:5,meja:13,kursi:100,blower:2,porsi:600,foto:true,video:true,hib:'Organ',extra:['Jajanan pasar 400','Soto 150','Sate 100']},
+{v:'Mami',n:'Elegan Deluxe',price:59,pel:4,tenda:6,meja:15,kursi:120,blower:2,porsi:700,foto:true,video:true,hib:'Organ',extra:['Jajanan pasar 500','Soto 200','Sate 150']},
+{v:'Mami',n:'Elegan Superior',price:72,pel:6,tenda:7,meja:17,kursi:140,blower:4,porsi:1000,foto:true,video:true,hib:'Organ',extra:['Jajanan pasar 600','Soto dan sate 200','Melati segar, henna','Baju orang tua']},
+{v:'Mami',n:'Elegan Luxury',price:79.5,pel:6,tenda:8,meja:20,kursi:160,blower:4,porsi:1200,foto:true,video:true,hib:'Organ',extra:['Jajanan pasar 700','Soto dan sate 250']},
+{v:'Mami',n:'Elegan Diamond',price:88.5,tenda:9,meja:30,kursi:200,blower:4,porsi:1500,foto:true,video:true,mc:true,hib:'Organ',extra:['Jajanan pasar 800','Soto dan sate 350','Rias 4 pagar ayu','MC nikah']},
+{v:'Limpapeh',n:'Story',price:11.5,pel:4,tenda:4,meja:8,kursi:80,note:'Tanpa catering. Brosur: promo untuk 3 pembooking pertama minggu ini.'},
+{v:'Limpapeh',n:'Forever',price:13,pel:4,tenda:5,meja:8,kursi:80},
+{v:'Limpapeh',n:'Dream',price:15,pel:4,tenda:5,meja:10,kursi:100,extra:['Gazebo premium','Dekorasi bunga tengah','Latar nikah']},
+{v:'PM Wedding',n:'Silver',price:20,pel:4,tenda:4,meja:8,kursi:50,extra:['Pagar ayu 2 set']},
+{v:'PM Wedding',n:'Gold',price:30,pel:6,tenda:6,meja:10,kursi:80,blower:2,extra:['Pagar ayu 4','Henna']},
+{v:'PM Wedding',n:'Platinum',price:40,pel:8,tenda:8,meja:18,kursi:120,blower:4,foto:true,hib:'Organ',extra:['Pagar ayu 4 set','Lampu beam','3x ganti baju']},
+{v:'MH Wedding',n:'Paket 35',price:35,dp:10,tenda:5,meja:10,kursi:100,blower:2,extra:['Rias keluarga 5']},
+{v:'MH Wedding',n:'Paket 40',price:40,dp:10,tenda:7,meja:15,kursi:110,blower:4,extra:['Rias keluarga 7','Baju nikah']},
+{v:'MH Wedding',n:'Paket 45',price:45,dp:25,tenda:9,meja:20,kursi:115,blower:5,foto:true,mc:true,extra:['Rias keluarga 10','Seserahan 5']},
+{v:'MH Wedding',n:'Paket 50',price:50,dp:25,tenda:9,meja:25,kursi:120,blower:5,foto:true,video:true,mc:true,extra:['Rias keluarga 10','Seserahan 5']},
+{v:'MH Wedding',n:'Paket 55',price:55,dp:25,tenda:9,meja:25,kursi:120,blower:5,foto:true,video:true,mc:true,hib:'Organ',extra:['Gazebo','Dekorasi foto']},
+{v:'MH Wedding',n:'Paket 65',price:65,dp:25,tenda:9,meja:25,kursi:120,blower:5,foto:true,video:true,mc:true,hib:'Band',extra:['2 tari','Souvenir 500','Seserahan 5']},
+{v:'Sawah Solok',n:'Puloza',price:25,dp:15,tenda:4,meja:10,kursi:75,blower:2},
+{v:'Sawah Solok',n:'Dinanti',price:30,dp:15,tenda:5,meja:12,kursi:100,blower:2},
+{v:'Sawah Solok',n:'Semesta',price:35,dp:15,tenda:7,meja:15,kursi:100,blower:3},
+{v:'Sawah Solok',n:'Juang',price:40,dp:15,tenda:8,meja:20,kursi:100,blower:3,mc:true,extra:['Gazebo','Seserahan 5']},
+{v:'Sawah Solok',n:'Bicon',price:45,dp:15,tenda:9,meja:20,kursi:120,blower:4,foto:true,mc:true,extra:['Gazebo','Seserahan 5']},
+{v:'Sawah Solok',n:'Bangkit',price:55,dp:15,tenda:9,meja:25,kursi:120,blower:5,foto:true,video:true,mc:true,hib:'Organ',extra:['Gazebo','Henna']},
+{v:'Sawah Solok',n:'Terang',price:65,dp:15,tenda:10,meja:25,kursi:120,blower:5,foto:true,video:true,mc:true,hib:'Band',extra:['Gazebo','2 tari']}];
+/* [kunci, label, bawaan]. Semuanya perkiraan dan bisa diubah pengguna. */
+const ASM=[['buffer','Cadangan porsi (%)',10],['dayshare','% tamu di hari teramai (100 kalau acara 1 hari)',65],['pkursi','Kursi untuk % tamu hari teramai',35],['kmeja','Kursi per meja',8],['pblower','Tamu hari teramai per blower',180],['ptenda','Tamu hari teramai per tenda 4x6',80],['seat','Sewa kursi (rb/buah)',25],['table','Sewa meja (rb/set)',120],['fan','Sewa blower (rb/unit)',350],['tent','Tambah tenda 4x6 (rb/unit)',1500],['alat','Sewa alat prasmanan (jt)',1.5],['cfoto','Foto (jt)',3.5],['cvideo','Video (jt)',4.5],['cmc','MC (jt)',2.5],['chib','Hiburan (jt)',5],['home','Biaya rumah: listrik dll (jt)',4.5],['reserve','Dana darurat (%)',10]];
+const REQ=[['foto','Foto'],['video','Video'],['mc','MC'],['hib','Hiburan']];
+/* Bahan: [nama, takaran per 100 porsi, satuan, harga Rp per satuan]. Biaya lain: [nama, Rp]. Semua perkiraan. */
+const COOK={items:[['Beras',12,'kg',15000],['Daging sapi',6,'kg',140000],['Ayam',8,'kg',40000],['Telur',50,'butir',2000],['Kelapa',15,'butir',8000],['Cabai',2,'kg',60000],['Bawang merah',2,'kg',40000],['Bawang putih',1,'kg',40000],['Minyak goreng',4,'liter',18000],['Sayur',8,'kg',10000],['Kerupuk',1,'kg',30000],['Air mineral gelas',3,'dus',22000],['Bumbu lain',1,'paket',150000]],fixed:[['Upah tukang masak',3000000],['Gas atau kayu bakar',1000000],['Sewa alat masak',1500000]]};
+const cookPer=k=>k.items.reduce((s,i)=>s+num(i[1])*num(i[3]),0)/100;
+const cookFixed=k=>k.fixed.reduce((s,i)=>s+num(i[1]),0);
+const defaults=()=>({cmpAuto:'vendor',rev:2,view:'total',mode:'pesan',nocat:false,cook:JSON.parse(JSON.stringify(COOK)),g:500,cat:35000,bud:'',promo:true,off:[],sort:'total',cmp:['Mami|Elegan Standar','MH Wedding|Paket 45','PM Wedding|Platinum'],req:{foto:true,video:true,mc:true,hib:false},a:Object.fromEntries(ASM.map(([k,,d])=>[k,d]))});
+const num=x=>Math.max(0,Number(x)||0);
+/* Lengkapi paket dengan bawaan vendornya. */
+function resolve(p){const v=VENDORS.find(x=>x.name===p.v)||{};
+  return {id:p.v+'|'+p.n,v:p.v,n:p.n,price:num(p.price),disc:num(p.disc??v.disc),validUntil:p.validUntil??v.validUntil??'',dp:p.dp||null,pel:p.pel||null,
+    tenda:num(p.tenda),meja:num(p.meja),kursi:num(p.kursi),blower:num(p.blower),porsi:num(p.porsi),foto:!!p.foto,video:!!p.video,mc:!!p.mc,hib:p.hib||'',
+    items:p.items??(v.items||[]).concat(p.extra||[]),note:p.note??v.note??'',alat:p.alat??v.alat??true,own:!!p.own}}
+/* Tamu datang bergantian: kebutuhan dihitung dari tamu di hari teramai, bukan dari total. */
+const peakDay=c=>c.g*num(c.a.dayshare)/100;
+function need(c){const a=c.a,d=peakDay(c),kursi=Math.round(d*num(a.pkursi)/100);return {kursi,meja:Math.max(1,Math.ceil(kursi/(num(a.kmeja)||1))),blower:Math.max(1,Math.ceil(d/(num(a.pblower)||1))),tenda:Math.max(1,Math.ceil(d/(num(a.ptenda)||1)))}}
+/* c = {g, cat, promo, req, a}. Semua hasil dalam juta. */
+function calc(p,c){const a=c.a,n=need(c),short={};
+  for(const k in n)short[k]=Math.max(0,n[k]-p[k]);
+  const miss=REQ.filter(([k])=>c.req[k]&&!p[k]).map(r=>r[1]);if(!p.alat)miss.push('Alat prasmanan');
+  const eff=Math.max(0,p.price-(c.promo?p.disc:0));
+  const porsi=Math.max(0,Math.ceil(c.g*(1+num(a.buffer)/100))-p.porsi);
+  /* Paket yang sudah termasuk catering: kekurangan porsinya ditambah ke vendor, bukan dimasak sendiri. */
+  const food=c.mode==='masak'&&!p.porsi?(porsi*cookPer(c.cook)+(porsi>0?cookFixed(c.cook):0))/1e6:porsi*num(c.cat)/1e6;
+  const gap=(short.kursi*num(a.seat)+short.meja*num(a.table)+short.blower*num(a.fan)+short.tenda*num(a.tent))/1000+REQ.reduce((s,[k])=>s+(c.req[k]&&!p[k]?num(a['c'+k]):0),0)+(p.alat?0:num(a.alat));
+  const sub=eff+food+gap+num(a.home);
+  const other=num(a.home)+sub*num(a.reserve)/100;
+  const score=(p.foto?2:0)+(p.video?2:0)+(p.mc?1:0)+(p.hib?2:0)+(p.porsi?3:0)+Math.min(2,p.meja/n.meja*2)+Math.min(2,p.kursi/(n.kursi||1)*2);
+  return {p,eff,short,miss,porsi,food,gap,other,total:eff+food+gap+other,score}}
+//</core>
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const foodLabel=()=>st.mode==='masak'?'Bahan dan biaya masak':'Katering tambahan';
+const rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID');
+const PARTS=[['eff','Harga paket','var(--s1)'],['food','','var(--s2)'],['gap','Tambal kekurangan','var(--s3)'],['other','Rumah + dana darurat','var(--s4)']];
+const KEY='bb.v2';
+let st=defaults(),custom=[];
+function load(d){if(!d||typeof d!=='object')return;const b=defaults();
+  if(d.st){const old=!d.st.rev;st=Object.assign(b,d.st);st.rev=2;if(old&&+st.cat===55000)st.cat=35000;if(old&&d.st.a&&+d.st.a.tent===600)d.st.a.tent=1500;st.a=Object.assign(defaults().a,d.st.a||{});st.req=Object.assign(defaults().req,d.st.req||{})}
+  if(Array.isArray(d.custom))custom=d.custom.filter(x=>x&&x.v&&x.n&&+x.price>0)}
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+load(rd(KEY)||{st:rd('bb.state')||undefined,custom:(rd('bb.custom')||[]).map(x=>({...x,own:true}))});
+const pack=()=>({v:SCHEMA,st,custom});
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+let shared=false;
+try{const m=location.hash.match(/s=([\w-]+)/);if(m){load(JSON.parse(unb64(m[1])));shared=true;history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}};
+/* Paket milik pengguna menimpa bawaan dengan id yang sama. */
+function allPackages(){const m=new Map();PACKAGES.forEach(p=>m.set(p.v+'|'+p.n,p));custom.forEach(p=>m.set(p.v+'|'+p.n,p));return [...m.values()].map(resolve)}
+
+const today=new Date().toISOString().slice(0,10);
+const jt=x=>(Math.round(x*10)/10).toLocaleString('id-ID')+' jt';
+const tgl=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const shortText=r=>[...Object.entries(r.short).filter(e=>e[1]).map(([k,v])=>v+' '+k),...r.miss].join(', ');
+const fits=r=>!Object.values(r.short).some(Boolean)&&!r.miss.length;
+const priceLine=r=>r.eff<r.p.price?`brosur ${jt(r.p.price)}, promo −${jt(r.p.price-r.eff)}`:`brosur ${jt(r.p.price)}`;
+const breakdown=r=>`${r.p.v} — ${r.p.n}\nHarga paket: ${jt(r.eff)}${r.eff<r.p.price?' (setelah promo)':''}\n${foodLabel()} (${r.porsi} porsi): ${jt(r.food)}\nTambal kekurangan: ${jt(r.gap)}\nRumah + dana darurat: ${jt(r.other)}\nTotal: ${jt(r.total)}`;
+const M=r=>st.view==='vendor'?r.eff:r.total;
+const pay=r=>`<div class="pay"><span>Bayar ke vendor</span><b>${jt(r.eff)}</b></div><div class="pay out"><span>Di luar vendor: makanan, tambahan, rumah</span><b>${jt(r.total-r.eff)}</b></div>`;
+const budgetNote=r=>!num(st.bud)?'':M(r)<=num(st.bud)?`<div class="ok">Sisa budget ${jt(num(st.bud)-M(r))}</div>`:`<div class="no">Lewat budget ${jt(M(r)-num(st.bud))}</div>`;
+const validNote=p=>!p.validUntil?'':p.validUntil<today?`<div class="no">! Harga kedaluwarsa sejak ${tgl(p.validUntil)}, minta ulang</div>`:`<div class="muted">Harga berlaku sampai ${tgl(p.validUntil)}</div>`;
+
+let curCmp=[];
+const setCmp=ids=>{st.cmp=ids.slice(0,5);st.cmpAuto=''};
+const PAGES=[['ringkas','Ringkasan'],['paket','Semua paket'],['adu','Adu paket'],['masak','Masak sendiri'],['vendor','Vendor'],['kelola','Kelola paket']];
+const page=()=>{const h=location.hash.slice(2);return PAGES.some(p=>p[0]===h)?h:'ringkas'};
+function nav(){const pg=page();$('nav').innerHTML=PAGES.map(([k,l])=>`<a href="#/${k}" class="${k===pg?'on':''}"${k===pg?' aria-current="page"':''}>${l}${k==='adu'?' ('+curCmp.length+')':''}</a>`).join('')}
+function route(){const pg=page();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('show',x.dataset.page===pg));document.querySelector('.controls').classList.toggle('bare',pg==='vendor'||pg==='kelola');nav();scrollTo(0,0)}
+addEventListener('hashchange',route);
+function render(){
+  save();nav();
+  const all=allPackages().map(p=>calc(p,st)),vend=st.view==='vendor';
+  const vis=all.filter(r=>!st.off.includes(r.p.v)&&!(st.nocat&&r.p.porsi)).sort((a,b)=>M(a)-M(b));
+  const vendors=[...new Set(all.map(r=>r.p.v))];
+  curCmp=st.cmpAuto==='top3'?vis.slice(0,3).map(r=>r.p.id):st.cmpAuto?[...new Map(all.filter(r=>!st.off.includes(r.p.v)).sort((x,y)=>M(y)-M(x)).map(r=>[r.p.v,r])).values()].sort((x,y)=>M(x)-M(y)).slice(0,5).map(r=>r.p.id):st.cmp.filter(id=>all.some(r=>r.p.id===id));
+  $('vf').innerHTML='<span class="muted">Vendor:</span>'+vendors.map(v=>`<button data-v="${esc(v)}" class="${st.off.includes(v)?'':'on'}" aria-pressed="${!st.off.includes(v)}">${esc(v)}</button>`).join('')+`<label><input type="checkbox" id="promo" ${st.promo?'checked':''}> Pakai harga promo</label><label><input type="checkbox" id="nocat" ${st.nocat?'checked':''}> Hanya paket tanpa catering</label><label><input type="checkbox" id="vonly" ${vend?'checked':''}> Harga vendor saja</label>`;
+  {const n=need(st);$('needline').textContent=`Dengan angka sekarang: sekitar ${Math.round(peakDay(st)).toLocaleString('id-ID')} tamu di hari teramai, butuh ${n.kursi} kursi, ${n.meja} meja, ${n.tenda} tenda, ${n.blower} blower.`}
+  const masak=st.mode==='masak',per=cookPer(st.cook),N=Math.ceil(st.g*(1+num(st.a.buffer)/100));
+  $('catl').textContent=masak?'Bahan per porsi (Rp, dari daftar belanja)':'Katering per porsi (Rp)';$('cat').disabled=masak;if(masak||document.activeElement!==$('cat'))$('cat').value=masak?Math.round(per):st.cat;
+  $('cooksub').textContent=`Untuk ${N.toLocaleString('id-ID')} porsi (${st.g.toLocaleString('id-ID')} tamu + cadangan ${num(st.a.buffer)}%). `+(masak?'Dipakai di semua total.':'Belum dipakai di total: pilih “Masak sendiri” di atas.');
+  st.cook.items.forEach((i,x)=>{const q=num(i[1])*N/100;$('ckn'+x).textContent=(Math.ceil(q*10)/10).toLocaleString('id-ID')+' '+i[2];$('cks'+x).textContent=rp(q*num(i[3]))});
+  $('cktot').innerHTML=`Bahan ${rp(per*N)} + biaya lain ${rp(cookFixed(st.cook))} = <b>${rp(per*N+cookFixed(st.cook))}</b><br>Bahan saja ${rp(per)} per porsi`;
+
+  const lack=r=>r.gap+(r.p.porsi?r.food:0),byFit=(a,b)=>lack(a)-lack(b)||M(a)-M(b);
+  const pool=num(st.bud)?vis.filter(r=>M(r)<=num(st.bud)):vis;
+  const by=f=>[...pool].sort(f)[0];
+  const lo=Math.min(...pool.map(M)),hi=Math.max(...pool.map(M));
+  const bal=r=>r.score/14-(M(r)-lo)/(hi-lo||1)*.6;
+  const sc=r=>(Math.round(r.score*10)/10).toLocaleString('id-ID');
+  const picks=pool.length?[['Paling hemat',by((a,b)=>M(a)-M(b)),()=>(vend?'Harga vendor terendah':'Total terendah')+(num(st.bud)?' di dalam budget':'')],['Paling cocok',by(byFit),r=>lack(r)?`Tambahan di luar paket paling sedikit: ${jt(lack(r))}`:'Semua kebutuhan tercukupi tanpa tambahan, dan termurah di antaranya'],['Paling seimbang',by((a,b)=>bal(b)-bal(a)),r=>`Kelengkapan ${sc(r)} dari 14, ditimbang dengan harganya`],['Paling lengkap',by((a,b)=>b.score-a.score||M(a)-M(b)),r=>`Kelengkapan tertinggi: ${sc(r)} dari 14`]]:[];
+  $('picks').innerHTML=picks.length?picks.map(([t,r,why])=>`<div class="pick" data-d="${esc(r.p.id)}"><div class="tag">${t}</div><h3>${esc(r.p.v)} · ${esc(r.p.n)}</h3><div class="big">${jt(M(r))}</div><div class="muted">${vend?'harga vendor':'perkiraan total'} · ${priceLine(r)} · ${st.g.toLocaleString('id-ID')} tamu</div>${vend?'':pay(r)}<div class="muted">Alasan: ${why(r)}</div><div class="muted">${fits(r)?'Semua kebutuhan tercukupi':'Perlu ditambah: '+esc(shortText(r))}</div>${budgetNote(r)}</div>`).join(''):'<div class="pick">Tidak ada paket yang masuk budget ini. Naikkan budget, kurangi tamu, atau aktifkan vendor lain.</div>';
+
+  $('charth').textContent=vend?'Harga vendor, dari yang termurah':'Total sebenarnya, dari yang termurah';
+  const parts=vend?PARTS.slice(0,1):PARTS;
+  $('leg').innerHTML=parts.map(([,l,c])=>`<span><i style="background:${c}"></i>${l||foodLabel()}</span>`).join('')+(num(st.bud)?'<span>┊ Budget</span>':'');
+  const max=Math.max(num(st.bud),...vis.map(M),1);
+  $('chart').innerHTML=vis.map(r=>`<div class="row" tabindex="0" role="button" data-d="${esc(r.p.id)}" data-tip="${esc(breakdown(r))}"><div class="n">${esc(r.p.v)} · ${esc(r.p.n)}</div><div class="track">${parts.map(([k,,c])=>r[k]>0?`<span style="width:${r[k]/max*100}%;background:${c}"></span>`:'').join('')}${num(st.bud)?`<div class="budget" style="left:${num(st.bud)/max*100}%"></div>`:''}</div><b>${jt(M(r))}</b></div>`).join('')||'<p>Pilih minimal satu vendor.</p>';
+
+  const sorted=[...vis].sort(st.sort==='fit'?byFit:st.sort==='price'?(a,b)=>a.eff-b.eff:st.sort==='score'?(a,b)=>b.score-a.score||M(a)-M(b):(a,b)=>M(a)-M(b));
+  $('cards').innerHTML=sorted.map(r=>{const p=r.p,on=curCmp.includes(p.id);return `<article class="card"><div class="head"><div><div class="vendor">${esc(p.v)}</div><h3>${esc(p.n)}</h3></div><span class="badge ${fits(r)?'ok':'no'}">${fits(r)?'✓ Cukup':'! Perlu tambahan'}</span></div>
+  <div><div class="big">${jt(M(r))}</div><div class="muted">${vend?'harga vendor':'perkiraan total'} · ${priceLine(r)}${p.dp?' · DP '+p.dp+'%':''}</div>${validNote(p)}${budgetNote(r)}</div>
+  ${vend?'':pay(r)}
+  <div class="stats"><div><b>${p.tenda}</b>tenda</div><div><b>${p.meja}</b>meja</div><div><b>${p.kursi}</b>kursi</div><div><b>${p.porsi||'–'}</b>porsi</div></div>
+  <div class="feat">${[['porsi','Catering'],...REQ].map(([k,l])=>`<span class="${p[k]?'y':'x'}">${l}</span>`).join('')}</div>
+  ${p.items.length?`<div class="muted"><b>Dapat dari vendor:</b> ${esc(p.items.slice(0,5).join(', '))}${p.items.length>5?`, +${p.items.length-5} lainnya (lihat Detail)`:''}</div>`:''}
+  ${fits(r)?'':`<div class="muted no">Di luar paket, perlu ditambah: ${esc(shortText(r))}</div>`}
+  <div class="actions"><button data-d="${esc(p.id)}">Detail</button><button data-e="${esc(p.id)}">Ubah</button><button data-c="${esc(p.id)}" class="${on?'on':''}" aria-pressed="${on}">${on?'✓ Dibanding':'Bandingkan'}</button></div></article>`}).join('');
+
+  const nd=need(st),sel=curCmp.map(id=>all.find(r=>r.p.id===id)).filter(Boolean);
+  const opts=cur=>vendors.map(v=>`<optgroup label="${esc(v)}">${all.filter(r=>r.p.v===v).map(r=>`<option value="${esc(r.p.id)}"${r.p.id===cur?' selected':''}>${esc(r.p.n)} · ${jt(M(r))}</option>`).join('')}</optgroup>`).join('');
+  const minT=Math.min(...sel.map(M)),yn=v=>v?'Ya':'Tidak';
+  const tag=(v,n)=>v<n?`<span class="tag no">! kurang ${n-v}</span>`:'<span class="tag ok">cukup</span>';
+  const cap=k=>[k[0].toUpperCase()+k.slice(1),r=>r.p[k],v=>`${v} dari ${nd[k]}`,1,v=>tag(v,nd[k])];
+  const groups=[['Biaya untuk '+st.g.toLocaleString('id-ID')+' tamu',[['Bayar ke vendor',r=>r.eff,(v,r)=>jt(v)+(r.eff<r.p.price?` (brosur ${jt(r.p.price)})`:''),-1],[foodLabel(),r=>r.food,(v,r)=>v?`${jt(v)} (${r.porsi} porsi)`:'Tidak perlu',-1],['Tambal kekurangan',r=>r.gap,v=>v?jt(v):'Tidak ada',-1],['Rumah + dana darurat',r=>r.other,jt,0],['Perkiraan total',r=>r.total,jt,-1],['DP',r=>r.p.dp,v=>v?v+'%':'Tidak disebut',0],['Harga berlaku sampai',r=>r.p.validUntil,v=>v?tgl(v):'Tidak disebut',0]]],
+    ['Kapasitas dibanding kebutuhan',[['Porsi makanan',r=>r.p.porsi,v=>v?`${v} dari ${N}`:'Tidak termasuk',1,v=>v?tag(v,N):''],cap('kursi'),cap('meja'),cap('tenda'),cap('blower'),['Pelaminan',r=>r.p.pel,v=>v?v+' m':'Tidak disebut',1]]],
+    ['Isi paket',[['Foto',r=>+r.p.foto,yn,1],['Video',r=>+r.p.video,yn,1],['MC',r=>+r.p.mc,yn,1],['Hiburan',r=>r.p.hib,v=>v||'Tidak',0],['Perlu ditambah',r=>shortText(r),v=>v||'Tidak ada',0],['Item lain',r=>r.p.items.join(', '),v=>v||'–',0],['Catatan',r=>r.p.note,v=>v||'–',0]]]];
+  const row=([l,f,fmt,dir,ex])=>{const vs=sel.map(f);if($('diff').checked&&sel.length>1&&vs.every(v=>v===vs[0]))return '';const nums=vs.filter(v=>v!=null),best=dir&&sel.length>1&&!nums.every(v=>v===nums[0])?(dir>0?Math.max(...nums):Math.min(...nums)):null;return `<tr class="${l==='Bayar ke vendor'?'vrow':''}"><th>${l}</th>${vs.map((v,i)=>`<td class="${best!==null&&v===best?'best':''}">${esc(fmt(v,sel[i]))}${ex?ex(v):''}</td>`).join('')}</tr>`};
+  $('cmp').innerHTML=sel.length?`<thead><tr><th></th>${sel.map((r,i)=>`<th data-win="${vend?'★ Harga vendor termurah':'★ Total termurah'}" class="${sel.length>1&&M(r)===minT?'win':''}"><div class="hv"><span class="vendor">${esc(r.p.v)}</span><button data-c="${esc(r.p.id)}" aria-label="Keluarkan ${esc(r.p.n)}">×</button></div><select data-slot="${i}" aria-label="Paket kolom ${i+1}">${opts(r.p.id)}</select>${r.p.porsi?`<div class="muted">Sudah termasuk catering ${r.p.porsi} porsi</div>`:''}</th>`).join('')}</tr></thead><tbody>`+groups.map(([g,rows])=>{const h=rows.map(row).join('');return h?`<tr class="grp"><th colspan="${sel.length+1}">${g}</th></tr>`+h:''}).join('')+'</tbody>':'<tbody><tr><td>Belum ada paket. Pilih lewat “+ Tambah paket” atau tombol isi cepat di atas.</td></tr></tbody>';
+  $('cmpadd').innerHTML='<option value="">+ Tambah paket…</option>'+opts('');$('cmpadd').disabled=sel.length>=5;
+  $('cmpv').classList.toggle('on',st.cmpAuto==='vendor');$('cmp3').classList.toggle('on',st.cmpAuto==='top3');
+  const srt=[...sel].sort((x,y)=>M(x)-M(y));
+  $('cmpsay').textContent=(srt.length>1?`${srt[0].p.v} · ${srt[0].p.n} paling murah${vend?' (harga vendor)':''}: ${jt(M(srt[0]))}, selisih ${jt(M(srt[1])-M(srt[0]))} dari ${srt[1].p.v} · ${srt[1].p.n}.`:'');
+  $('cmpmode').textContent='Yang tampil: '+(st.cmpAuto==='top3'?'3 paket termurah dari yang lolos filter di atas.':st.cmpAuto?`paket termurah dari tiap vendor yang tombolnya menyala (${sel.length} vendor).`:`${sel.length} paket pilihan Anda sendiri. Tekan tombol isi cepat untuk kembali ke otomatis.`);
+  nav();
+}
+
+$('asof').textContent='Per '+AS_OF+'.';
+$('vend').innerHTML=VENDORS.map(v=>`<div class="panel"><b>${esc(v.full||v.name)}</b><div class="muted">${esc(v.status)}</div><a href="https://wa.me/${v.wa}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('');
+function buildCook(){const k=st.cook,inp=(t,i,f,v,ty)=>`<input ${ty?'type="number" min="0" step="any"':''} data-ck="${t}:${i}:${f}" value="${esc(v)}" aria-label="${ty?'angka':'nama'}">`;
+  $('cook').innerHTML='<thead><tr><th>Bahan</th><th>Per 100 porsi</th><th>Satuan</th><th>Harga per satuan (Rp)</th><th class="r">Perlu dibeli</th><th class="r">Biaya</th><th></th></tr></thead><tbody>'+
+  k.items.map((r,i)=>`<tr><td>${inp('i',i,0,r[0])}</td><td>${inp('i',i,1,r[1],1)}</td><td>${inp('i',i,2,r[2])}</td><td>${inp('i',i,3,r[3],1)}</td><td class="r" id="ckn${i}"></td><td class="r" id="cks${i}"></td><td><button type="button" data-ckx="i:${i}" aria-label="Hapus">×</button></td></tr>`).join('')+
+  k.fixed.map((r,i)=>`<tr><td>${inp('f',i,0,r[0])}</td><td colspan="3" class="muted">biaya tetap, tidak ikut jumlah porsi</td><td></td><td>${inp('f',i,1,r[1],1)}</td><td><button type="button" data-ckx="f:${i}" aria-label="Hapus">×</button></td></tr>`).join('')+
+  '</tbody><tfoot><tr><th colspan="7" class="r" id="cktot" style="font-weight:400"></th></tr></tfoot>'}
+function fillControls(){
+  $('asm').innerHTML=ASM.map(([k,l])=>`<label>${l}<input type="number" min="0" step="any" data-a="${k}" value="${esc(st.a[k])}"></label>`).join('');
+  $('req').innerHTML='<span class="muted">Wajib ada:</span>'+REQ.map(([k,l])=>`<label><input type="checkbox" data-r="${k}" ${st.req[k]?'checked':''}> ${l}</label>`).join('');
+  $('mode').value=st.mode;buildCook();
+  $('g').value=$('gn').value=st.g;$('cat').value=st.cat;$('bud').value=st.bud;$('sort').value=st.sort}
+fillControls();
+const say=t=>{$('msg').textContent=t};
+if(shared)say('Data dari tautan berbagi sudah dimuat.');
+
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.closest('#add')||t.closest('dialog')||t.id==='file'||t.id==='diff')return;
+  if(t.id==='g'){st.g=+t.value;$('gn').value=t.value}else if(t.id==='gn'){if(!+t.value)return;st.g=Math.min(10000,Math.max(1,+t.value));$('g').value=st.g}
+  else if(t.dataset.ck){const [k,i,f]=t.dataset.ck.split(':');st.cook[k==='i'?'items':'fixed'][i][f]=t.type==='number'?num(t.value):t.value}
+  else if(t.id==='mode'){st.mode=t.value;if(st.mode==='masak'){if(!st.nocat){st.nocat=true;st.nocatAuto=true}}else if(st.nocatAuto){st.nocat=false;st.nocatAuto=false}}else if(t.id==='nocat'){st.nocat=t.checked;st.nocatAuto=false}
+  else if(t.dataset.slot!==undefined){const a=[...curCmp];a[+t.dataset.slot]=t.value;setCmp([...new Set(a)])}
+  else if(t.id==='cmpadd'){if(!t.value)return;setCmp([...new Set([...curCmp,t.value])])}
+  else if(t.id==='vonly')st.view=t.checked?'vendor':'total';
+  else if(t.id==='cat')st.cat=t.value;else if(t.id==='bud')st.bud=t.value;else if(t.id==='sort')st.sort=t.value;else if(t.id==='promo')st.promo=t.checked;
+  else if(t.dataset.a)st.a[t.dataset.a]=t.value;else if(t.dataset.r)st.req[t.dataset.r]=t.checked;
+  render()});
+
+function detail(id){const r=allPackages().map(p=>calc(p,st)).find(x=>x.p.id===id);if(!r)return;
+  $('dlg').innerHTML=`<div class="vendor">${esc(r.p.v)}</div><h3>${esc(r.p.n)}</h3><p style="white-space:pre-line">${esc(breakdown(r).split('\n').slice(1).join('\n'))}</p><p>${fits(r)?'Semua kebutuhan tercukupi.':'Perlu ditambah: '+esc(shortText(r))}</p>${validNote(r.p)}${r.p.items.length?`<p><b>Isi lain di brosur</b></p><ul>${r.p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p class="muted">${esc(r.p.note)}</p><form method="dialog"><button class="on">Tutup</button></form>`;$('dlg').showModal()}
+function edit(id){const p=allPackages().find(x=>x.id===id);if(!p)return;const f=$('add');
+  for(const k of ['v','n','price','disc','validUntil','dp','pel','tenda','meja','kursi','blower','porsi','hib','note'])f.elements[k].value=p[k]??'';
+  for(const k of ['foto','video','mc','alat'])f.elements[k].checked=p[k];
+  f.elements.items.value=p.items.join(', ');f.elements.orig.value=id;
+  $('addh').textContent='Ubah paket: '+p.v+' · '+p.n;$('del').hidden=!custom.some(x=>x.v+'|'+x.n===id);$('del').textContent=PACKAGES.some(x=>x.v+'|'+x.n===id)?'Kembalikan ke bawaan':'Hapus paket ini';
+  location.hash='#/kelola'}
+function resetForm(){$('add').reset();$('add').elements.orig.value='';$('addh').textContent='Tambah paket sendiri';$('del').hidden=true}
+function act(e){const b=e.target.closest('[data-v],[data-c],[data-d],[data-e]');if(!b)return;
+  if(b.dataset.v!==undefined){const v=b.dataset.v;st.off=st.off.includes(v)?st.off.filter(x=>x!==v):[...st.off,v];render()}
+  else if(b.dataset.c!==undefined){const c=b.dataset.c;setCmp(curCmp.includes(c)?curCmp.filter(x=>x!==c):[...curCmp,c].slice(-5));render()}
+  else if(b.dataset.e!==undefined)edit(b.dataset.e);
+  else detail(b.dataset.d)}
+document.addEventListener('click',act);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('row')){e.preventDefault();detail(e.target.dataset.d)}});
+document.addEventListener('mousemove',e=>{const r=e.target.closest?.('[data-tip]'),t=$('tip');if(!r){t.style.display='none';return}t.textContent=r.dataset.tip;t.style.display='block';t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(e.clientY+14,innerHeight-t.offsetHeight-8)+'px'});
+$('diff').addEventListener('change',render);
+$('cmpv').onclick=()=>{st.cmpAuto='vendor';render()};$('cmp3').onclick=()=>{st.cmpAuto='top3';render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ckx]');if(!b)return;const [k,i]=b.dataset.ckx.split(':');st.cook[k==='i'?'items':'fixed'].splice(+i,1);buildCook();render()});
+$('ckadd').onclick=()=>{st.cook.items.push(['Bahan baru',1,'kg',0]);buildCook();render()};
+$('ckfix').onclick=()=>{st.cook.fixed.push(['Biaya lain',0]);buildCook();render()};
+$('ckreset').onclick=()=>{st.cook=defaults().cook;buildCook();render()};
+
+$('add').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),n=k=>num(f.get(k)),orig=f.get('orig');
+  const p={v:f.get('v').trim(),n:f.get('n').trim(),price:n('price'),disc:n('disc'),validUntil:f.get('validUntil')||'',dp:n('dp')||null,pel:n('pel')||null,tenda:n('tenda'),meja:n('meja'),kursi:n('kursi'),blower:n('blower'),porsi:n('porsi'),foto:!!f.get('foto'),video:!!f.get('video'),mc:!!f.get('mc'),alat:!!f.get('alat'),hib:f.get('hib').trim(),items:f.get('items').split(',').map(x=>x.trim()).filter(Boolean),note:f.get('note').trim(),own:true};
+  const id=p.v+'|'+p.n;custom=custom.filter(x=>{const k=x.v+'|'+x.n;return k!==id&&k!==orig}).concat(p);
+  if(orig&&orig!==id&&!st.cmpAuto)st.cmp=st.cmp.map(c=>c===orig?id:c);
+  resetForm();say('Tersimpan: '+p.v+' · '+p.n);render();location.hash='#/paket'});
+$('del').onclick=()=>{const o=$('add').elements.orig.value;custom=custom.filter(x=>x.v+'|'+x.n!==o);resetForm();say('Perubahan pada paket itu dihapus.');render()};
+$('cancel').onclick=resetForm;
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}));a.download='banding-baralek.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());load(Array.isArray(d)?{custom:d.map(x=>({...x,own:true}))}:d);fillControls();render();say('File dimuat.')}catch(err){say('File tidak bisa dibaca.')}e.target.value=''};
+$('rst').onclick=()=>{custom=[];resetForm();say('Semua paket kembali ke bawaan.');render()};
+$('share').onclick=()=>{const url=location.href.split('#')[0]+'#s='+b64(JSON.stringify(pack()));
+  $('dlg').innerHTML=`<h3>Tautan berbagi</h3><p class="muted">Berisi jumlah tamu, budget, asumsi, dan paket yang Anda ubah. Hanya berguna kalau halaman ini sudah dipasang di internet; dari file di komputer, tautannya hanya terbuka di komputer ini.</p><input readonly id="link" value="${esc(url)}"><form method="dialog" class="chips"><button class="on">Tutup</button></form>`;
+  $('dlg').showModal();$('link').select();navigator.clipboard?.writeText(url).then(()=>say('Tautan disalin.'),()=>{})};
+render();route();
+</script>
+</body>
+</html>
