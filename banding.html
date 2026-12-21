@@ -164,7 +164,7 @@ footer{margin:40px 0;color:var(--mute);font-size:12.5px}
 <script>
 // Data dan rumus. Tidak menyentuh halaman, diuji oleh tests/calc.test.mjs
 //<core>
-const SCHEMA=2, AS_OF='21 Desember 2026, 00.00';
+const SCHEMA=2, AS_OF='21 Desember 2026, 11.40';
 /* Nilai bawaan per vendor diwarisi semua paketnya: disc (potongan, juta), validUntil, items, note */
 const VENDORS=[
 {name:'Mami',full:'Mami Wedding',wa:'6283838033062',status:'Pricelist diterima (7 paket rumah)',validUntil:'2026-12-30',items:['2 pasang baju pengantin','4 set pagar ayu','1 tenda gonjong','Rias pengantin dan orang tua','Organ tunggal 10.00-18.00','Meja hidangan 1 set'],note:'Sudah termasuk catering.'},
@@ -175,10 +175,10 @@ const VENDORS=[
 {name:'Shinta Pelaminan',wa:'6281266074235',status:'Sistem survey, belum ada harga'},
 {name:'Putri Wedding',full:'Putri Wedding (Putri Pelaminan)',wa:'6281277801240',status:'Pricelist diterima (4 paket). Promo untuk booking sampai akhir 2026',promoUntil:'2026-12-31',items:['Tenda musik dan tenda gonjong','Pentas pelaminan dan pentas musik','Baju akad, adat, dan pengganti','Photo booth, lorong bunga','Lighting','Perlengkapan prasmanan 1 paket','Melati hidup, handbouquet, marawa'],note:'Catering tidak disebut. Survey setelah DP minimal 25%. Tambah item kena biaya, mengurangi item tidak mengurangi harga. Pelunasan paling lambat H+3.'},
 {name:'Sri Tirga Putri',wa:'6282287501957',status:'Sudah ditanya, menunggu'},
-{name:'Ulvie Pelaminan',wa:'6281374791952',status:'Sudah ditanya, menunggu'},
-{name:'Tira Pelaminan',wa:'6281374549033',status:'Sudah ditanya, menunggu'},
-{name:'Nabila Pelaminan',wa:'6285263934541',status:'Sudah ditanya, menunggu'},
-{name:'Hanizam Pelaminan',wa:'6281363350339',status:'Sudah ditanya, menunggu'}];
+{name:'Ulvie Pelaminan',wa:'6281374791952',status:'Membalas dengan mengirim kontak lain, belum ada harga'},
+{name:'Tira Pelaminan',wa:'6281374549033',status:'Tidak pakai pricelist. Harga ditentukan setelah survey lokasi. Contoh model di Instagram "Tira Pelaminan"'},
+{name:'Nabila Pelaminan',full:'Nabila Pelaminan',wa:'6285263934541',status:'Menawarkan 1 paket (60 jt), catering 800 porsi termasuk',items:['Baju sunting','Baju koto gadang','Tabia di dalam rumah','Orgen','Fotografer'],note:'Isi paket berupa daftar singkat lewat WhatsApp. Jumlah kursi dan meja hanya tertulis "lengkap", perlu ditanyakan. Alat prasmanan, video, dan MC tidak disebut.'},
+{name:'Hanizam Pelaminan',wa:'6281363350339',status:'Menyuruh menghubungi adiknya (Iral) yang memegang lapangan; daftar harga akan dikirim'}];
 /* price dalam juta. extra = item di luar bawaan vendor. */
 const PACKAGES=[
 {v:'Mami',n:'Ekonomis Sederhana',price:38.5,pel:4,tenda:3,meja:8,kursi:60,blower:1,porsi:300,foto:true,video:true,hib:'Organ',extra:['Catering 2 protein','Jajanan pasar 200','Soto 100']},
@@ -198,6 +198,7 @@ const PACKAGES=[
 {v:'Putri Wedding',n:'Paket 30',price:30,disc:2,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,extra:['Dekorasi luxury','Seserahan 5 box','Demang 4 stel','Rias tidak tertulis di brosur']},
 {v:'Putri Wedding',n:'Paket 35',price:35,disc:2,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,extra:['Dekorasi luxury','Seserahan 5 box','Rias akad, resepsi, dan keluarga 5','Henna','Nail art']},
 {v:'Putri Wedding',n:'Paket 50',price:50,disc:3,dp:25,pel:8,tenda:7,meja:18,kursi:100,blower:3,foto:true,mc:true,hib:'Organ/Band',extra:['Dekorasi luxury','Seserahan 5 box','Rias akad, resepsi, dan keluarga 5','Henna','Foto: album, cetak, flashdisk, 2 kru','Organ atau band siang 09.00-18.00','MC akad, bansi, pembaca Alquran','Sanggar: MC opening dan 3 tarian']},
+{v:'Nabila Pelaminan',n:'Paket 60',price:60,pel:6,tenda:5,meja:0,kursi:0,blower:0,porsi:800,foto:true,hib:'Orgen',extra:['Catering 800 porsi','Tabia di dalam rumah','Kursi dan meja belum jelas ("lengkap")']},
 {v:'MH Wedding',n:'Paket 35',price:35,dp:10,tenda:5,meja:10,kursi:100,blower:2,extra:['Rias keluarga 5']},
 {v:'MH Wedding',n:'Paket 40',price:40,dp:10,tenda:7,meja:15,kursi:110,blower:4,extra:['Rias keluarga 7','Baju nikah']},
 {v:'MH Wedding',n:'Paket 45',price:45,dp:25,tenda:9,meja:20,kursi:115,blower:5,foto:true,mc:true,extra:['Rias keluarga 10','Seserahan 5']},
